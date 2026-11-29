@@ -1,5 +1,6 @@
 import { experience } from '../data/content'
 import { BrandMark } from './BrandMark'
+import { Eyebrow, Words } from './Type'
 
 // The stages read in the order they happened: each role a layer further from the screen.
 const stageNames: Record<string, string> = {
@@ -14,9 +15,12 @@ export function Experience() {
   return (
     <section id="experience" aria-labelledby="exp-title" className="section">
       <div className="container">
-        <div className="head head--split" data-reveal>
-          <h2 id="exp-title">Three roles, one direction: down</h2>
-          <p className="lead">I started where users click and kept digging until I reached the database.</p>
+        <div className="head head--split">
+          <div>
+            <Eyebrow>EXPERIENCE</Eyebrow>
+            <Words id="exp-title" text="Three roles, one direction: down" />
+          </div>
+          <p className="lead" data-reveal>I started where users click and kept digging until I reached the database.</p>
         </div>
 
         <ol className="stages">

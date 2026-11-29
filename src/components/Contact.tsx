@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { profile } from '../data/content'
+import { Eyebrow, Words } from './Type'
 
 const channels = [
   { label: 'Phone', value: profile.phone, href: profile.phoneHref },
@@ -23,26 +24,27 @@ export function Contact() {
   }
 
   return (
-      <section id="contact" aria-labelledby="contact-title" className="contact section">
-        <div className="container">
-          <h2 id="contact-title" data-reveal>Need someone who reads the logs?</h2>
-          <p className="lead">I am open to software engineering roles. An email reaches me directly.</p>
+      <section id="contact" aria-labelledby="contact-title" className="contact">
+        <div className="shell shell--red contact__shell">
+          <Eyebrow>CONTACT</Eyebrow>
+          <Words id="contact-title" text="Need someone who reads the logs?" />
+          <p className="lead" data-reveal>I am open to software engineering roles. An email reaches me directly.</p>
 
           <div className="contact__email" data-reveal>
             <a href={`mailto:${profile.email}`} className="link contact__address">
               {profile.email}
             </a>
-            <button type="button" onClick={copy} className="btn" aria-live="polite">
+            <button type="button" onClick={copy} className="btn btn--solid" aria-live="polite">
               {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
               {copied ? 'Copied' : 'Copy email'}
             </button>
           </div>
 
-          <ul className="cells channels" data-reveal>
+          <ul className="channels" data-reveal>
             {channels.map((c) => (
               <li key={c.label}>
-                <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
-                  <span className="small muted">{c.label}</span>
+                <a className="card" href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                  <span className="channels__label">{c.label}</span>
                   <span className="channels__value">{c.value}</span>
                 </a>
               </li>
@@ -57,13 +59,11 @@ export function Contact() {
 export function Colophon() {
   return (
     <footer className="colophon">
-      <div className="container">
-        <p className="small">
-          © {new Date().getFullYear()} Faiz Khan, Pakistan. Set in Libre Franklin. Hand-built in React and Vite, no template.{' '}
-          <a href="#top" className="link">
-            Back to top
-          </a>
-        </p>
+      <div className="container colophon__row">
+        <p>© {new Date().getFullYear()} Faiz Khan, Pakistan. Set in Manrope and Geist Mono. Hand-built in React and Vite.</p>
+        <a href="#top" className="link">
+          Back to top ↑
+        </a>
       </div>
     </footer>
   )

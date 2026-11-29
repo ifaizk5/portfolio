@@ -1,18 +1,22 @@
 import { concepts, skills } from '../data/content'
 import { TechIcon, hasTechIcon } from './TechIcon'
+import { Eyebrow, Words } from './Type'
 
 export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="band-paper section--s">
+    <section id="skills" aria-labelledby="skills-title" className="section--s">
       <div className="container">
-        <div className="head head--split" data-reveal>
-          <h2 id="skills-title">What I reach for</h2>
-          <p className="lead">Every tool here was used on real work, in a role or a project.</p>
+        <div className="head head--split">
+          <div>
+            <Eyebrow>TOOLKIT</Eyebrow>
+            <Words id="skills-title" text="What I reach for" />
+          </div>
+          <p className="lead" data-reveal>Every tool here was used on real work, in a role or a project.</p>
         </div>
 
         <dl className="toolkit" data-reveal>
           {skills.map((group) => (
-            <div key={group.label}>
+            <div key={group.label} className="card">
               <dt>{group.label}</dt>
               <dd>
                 <ul className="stack-list">
@@ -26,7 +30,7 @@ export function Skills() {
               </dd>
             </div>
           ))}
-          <div>
+          <div className="card toolkit__wide">
             <dt>Core concepts</dt>
             <dd>
               <ul className="stack-list">

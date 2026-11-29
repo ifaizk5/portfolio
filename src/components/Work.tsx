@@ -1,47 +1,53 @@
 import { profile, projects, type Project } from '../data/content'
 import { TechIcon } from './TechIcon'
 import { FairVisionVisual, SafeZoneVisual } from './ProjectVisuals'
+import { Eyebrow, Words } from './Type'
 
 export function Work() {
   const [fairVision, safeZone] = projects as [Project, Project]
 
   return (
-    <section id="work" aria-labelledby="work-title">
+    <section id="work" aria-labelledby="work-title" className="work">
       <div className="container section--s">
-        <h2 id="work-title" data-reveal>Two projects, opened up</h2>
+        <Eyebrow>SELECTED WORK</Eyebrow>
+        <Words id="work-title" text="Two projects, opened up" />
       </div>
 
-      {/* Fair Vision: on paper, the chart leads across the full width */}
-      <article aria-labelledby="p-fair" className="project">
-        <div className="container">
+      {/* FairVision: a grey-lit shell, the chart leads */}
+      <article aria-labelledby="p-fair" className="project shell shell--grey">
+        <div className="shell__inner">
           <ProjectHeader project={fairVision} id="p-fair" />
           <div className="project__figure" data-reveal>
             <FairVisionVisual />
           </div>
-          <div className="project__body" data-reveal>
-            <p className="project__problem">{fairVision.problem}</p>
-            <ProjectBody project={fairVision} />
-          </div>
+        </div>
+        <div className="shell__foot project__body" data-reveal>
+          <p className="project__problem">{fairVision.problem}</p>
+          <ProjectBody project={fairVision} />
         </div>
       </article>
 
-      {/* SafeZone: the ink band, the problem set as a statement */}
-      <article aria-labelledby="p-safe" className="project band-ink section" style={{ marginTop: 'var(--section-gap)' }}>
-        <div className="container">
+      <div className="container">
+        <p className="statement">A hidden button is not access control.</p>
+      </div>
+
+      {/* SafeZone: the red-lit shell */}
+      <article aria-labelledby="p-safe" className="project shell shell--red">
+        <div className="shell__inner">
           <ProjectHeader project={safeZone} id="p-safe" />
           <div className="project__figure" data-reveal>
             <SafeZoneVisual />
           </div>
-          <p className="display statement" data-reveal>A hidden button is not access control.</p>
-          <div className="project__body" data-reveal>
-            <p className="project__problem">{safeZone.problem}</p>
-            <ProjectBody project={safeZone} />
-          </div>
+        </div>
+        <div className="shell__foot project__body" data-reveal>
+          <p className="project__problem">{safeZone.problem}</p>
+          <ProjectBody project={safeZone} />
         </div>
       </article>
 
       <div className="container more-code">
-        <a href={profile.github.href} target="_blank" rel="noopener" className="link">
+        <a href={profile.github.href} target="_blank" rel="noopener" className="btn btn--ghost">
+          <TechIcon name="GitHub" size={16} />
           The rest of the code lives on GitHub
         </a>
       </div>
@@ -52,13 +58,14 @@ export function Work() {
 function ProjectHeader({ project, id }: { project: Project; id: string }) {
   return (
     <header className="project__header" data-reveal>
-      <h3 id={id} className="display project__name">
+      <p className="project__kind">{project.index} / {project.kind}</p>
+      <h3 id={id} className="project__name">
         {project.name}
       </h3>
       <p className="lead">{project.tagline}</p>
       <dl className="project__meta">
         <div>
-          <dt>{project.kind}</dt>
+          <dt>Period</dt>
           <dd>{project.period}</dd>
         </div>
         {project.team && (
@@ -72,7 +79,7 @@ function ProjectHeader({ project, id }: { project: Project; id: string }) {
             <dt>Live at</dt>
             <dd>
               <a href={project.live.href} target="_blank" rel="noopener" className="link">
-                {project.live.label}
+                {project.live.label} ↗
               </a>
             </dd>
           </div>

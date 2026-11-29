@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import { profile } from '../data/content'
+import { TechIcon } from './TechIcon'
 
 const links = [
   { id: 'work', label: 'Work' },
@@ -80,13 +81,14 @@ export function Nav() {
 
   return (
     <>
-      <header data-hidden={hidden && !open} onFocusCapture={() => setHidden(false)} className="slab">
-        <nav aria-label="Primary" className="container slab__bar">
+      <header data-hidden={hidden && !open} onFocusCapture={() => setHidden(false)} className="pill-nav">
+        <nav aria-label="Primary" className="pill-nav__bar">
           <a href="#top" className="wordmark">
-            Faiz Khan
+            <span className="wordmark__mark" aria-hidden="true">FK</span>
+            <span className="wordmark__name">Faiz Khan</span>
           </a>
 
-          <ul className="slab__links">
+          <ul className="pill-nav__links">
             {links.map((l) => (
               <li key={l.id}>
                 <a href={`#${l.id}`} aria-current={active === l.id ? 'true' : undefined} onClick={pauseHiding}>
@@ -96,39 +98,46 @@ export function Nav() {
             ))}
           </ul>
 
-          <a href={profile.resume} target="_blank" rel="noopener" className="btn slab__resume">
-            Résumé (PDF)
-          </a>
-
-          <button
-            type="button"
-            className="btn slab__menu"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen(true)}
-          >
-            Menu
-          </button>
+          <div className="pill-nav__end">
+            <a href={profile.github.href} target="_blank" rel="noopener" className="icon-link" aria-label="GitHub">
+              <TechIcon name="GitHub" size={20} />
+            </a>
+            <a href={profile.resume} target="_blank" rel="noopener" className="btn btn--solid btn--sm pill-nav__resume">
+              Résumé
+            </a>
+            <button
+              type="button"
+              className="btn btn--ghost btn--sm pill-nav__menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(true)}
+            >
+              Menu
+            </button>
+          </div>
         </nav>
       </header>
 
       <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden={!open} className="menu">
         <div className="container menu__bar">
-          <span className="wordmark">Faiz Khan</span>
+          <span className="wordmark">
+            <span className="wordmark__mark" aria-hidden="true">FK</span>
+            <span className="wordmark__name">Faiz Khan</span>
+          </span>
           <button type="button" className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)} autoFocus>
-            <X size={24} aria-hidden="true" />
+            <X size={22} aria-hidden="true" />
           </button>
         </div>
         <ul className="container menu__list">
           {links.map((l) => (
             <li key={l.id}>
-              <a href={`#${l.id}`} onClick={() => setOpen(false)} className="display">
+              <a href={`#${l.id}`} onClick={() => setOpen(false)}>
                 {l.label}
               </a>
             </li>
           ))}
           <li>
-            <a href={profile.resume} target="_blank" rel="noopener" className="btn btn--ink">
+            <a href={profile.resume} target="_blank" rel="noopener" className="btn btn--solid">
               Download résumé
             </a>
           </li>
