@@ -16,6 +16,7 @@ npm run preview  # serve dist/ locally
 - `src/styles/index.css` — design tokens (`@theme`), type scale, and CSS-only interactions.
 - `src/lib/motion.ts` — GSAP setup and the shared reveal hook (SplitText headings, batched reveals, desktop-only parallax). All motion is gated behind `prefers-reduced-motion: no-preference` and animates only transform/opacity.
 - `public/logos/` — official ZETSOL, 10Pearls, Grands Digital and SZABIST logos, converted to WebP (96px tall, 3–13 KB each).
+- `brand/` — the logo kit (`brand/README.md`); `py -I brand/build.py` regenerates it and the site's favicon, touch icon and `public/og.png`.
 - `public/og.png` — Open Graph card, `public/Faiz-Khan-Resume.pdf` — downloadable résumé.
 
 ## Display font

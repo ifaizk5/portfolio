@@ -84,7 +84,7 @@ export function Nav() {
       <header data-hidden={hidden && !open} onFocusCapture={() => setHidden(false)} className="pill-nav">
         <nav aria-label="Primary" className="pill-nav__bar">
           <a href="#top" className="wordmark">
-            <span className="wordmark__mark" aria-hidden="true">FK</span>
+            <BrandMark />
             <span className="wordmark__name">Faiz Khan</span>
           </a>
 
@@ -121,7 +121,7 @@ export function Nav() {
       <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden={!open} className="menu">
         <div className="container menu__bar">
           <span className="wordmark">
-            <span className="wordmark__mark" aria-hidden="true">FK</span>
+            <BrandMark />
             <span className="wordmark__name">Faiz Khan</span>
           </span>
           <button type="button" className="icon-btn" aria-label="Close menu" onClick={() => setOpen(false)} autoFocus>
@@ -144,5 +144,16 @@ export function Nav() {
         </ul>
       </div>
     </>
+  )
+}
+
+/** The F mark from brand/ (small variant): the stem and top arm in white, the server arm in red. */
+function BrandMark() {
+  return (
+    <svg className="wordmark__mark" viewBox="18 12 62 72" aria-hidden="true">
+      <rect x="18" y="12" width="22" height="72" rx="5" fill="currentColor" />
+      <rect x="18" y="12" width="62" height="22" rx="5" fill="currentColor" />
+      <rect x="46" y="40" width="30" height="22" rx="5" fill="var(--color-accent)" />
+    </svg>
   )
 }
