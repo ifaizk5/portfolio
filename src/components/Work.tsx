@@ -1,5 +1,5 @@
-import { profile, projects, type Project } from '../data/content'
-import { TechIcon } from './TechIcon'
+import { builds, profile, projects, type Project } from '../data/content'
+import { TechIcon, hasTechIcon } from './TechIcon'
 import { FairVisionVisual, SafeZoneVisual } from './ProjectVisuals'
 import { Eyebrow, Words } from './Type'
 
@@ -44,6 +44,31 @@ export function Work() {
           <ProjectBody project={safeZone} />
         </div>
       </article>
+
+      <div className="container builds">
+        <Eyebrow>MORE BUILDS</Eyebrow>
+        <ul className="builds__grid">
+          {builds.map((b) => (
+            <li key={b.name} className="card build" data-reveal>
+              <p className="project__kind">{b.kind}</p>
+              <h3 className="build__name">
+                <a href={b.href} target="_blank" rel="noopener" className="link">
+                  {b.name} ↗
+                </a>
+              </h3>
+              <p className="build__summary">{b.summary}</p>
+              <ul aria-label="Stack" className="stack-list">
+                {b.stack.map((s) => (
+                  <li key={s}>
+                    {hasTechIcon(s) && <TechIcon name={s} size={16} />}
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="container more-code">
         <a href={profile.github.href} target="_blank" rel="noopener" className="btn btn--ghost">

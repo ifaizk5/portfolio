@@ -76,10 +76,30 @@ export const projects: Project[] = [
       'Incident reports carry sensitive details. Who can file, view and act on one is enforced in the API, never left to the interface.',
     contributions: [
       'Designed and developed secure REST APIs with NestJS and PostgreSQL, following clean-code and OOP principles.',
-      'Implemented authentication, role-based access control, incident reporting and user management modules.',
+      'Implemented JWT authentication, role-based access control, incident reporting and user management modules.',
       'Debugged backend issues, optimised SQL queries, documented the API with Swagger and collaborated through Git.',
     ],
     stack: ['NestJS', 'PostgreSQL', 'Drizzle ORM', 'Swagger'],
+  },
+]
+
+export type Build = { name: string; kind: string; summary: string; stack: string[]; href: string }
+
+// Smaller builds, listed under the two opened-up projects (resume, Projects section).
+export const builds: Build[] = [
+  {
+    name: 'E-Portfolio Generator',
+    kind: 'Web app',
+    summary: 'A React app that turns a profile, projects, experience and skills into a portfolio you can export as HTML.',
+    stack: ['React', 'Vite'],
+    href: 'https://github.com/ifaizk5/E-portfolio-generator-dev-',
+  },
+  {
+    name: 'GlassTab',
+    kind: 'Open source · Windows',
+    summary: 'A hotkey-controlled, click-through overlay that floats any website over full-screen apps: about 3 MB, under 200 MB of RAM at peak.',
+    stack: ['Rust', 'WebView2'],
+    href: 'https://github.com/ifaizk5/GlassTab',
   },
 ]
 
@@ -116,27 +136,27 @@ export const experience: Role[] = [
   {
     company: 'ZETSOL Technologies',
     logo: { src: '/logos/zetsol.webp', width: 309, height: 96, scale: 1.3 },
-    title: 'Software Trainee Engineer (Backend)',
+    title: 'Software Engineer Trainee (Backend)',
     period: 'Jun 2026 to Jul 2026',
     start: '2026',
-    location: 'Pakistan',
+    location: 'Hyderabad, Pakistan',
     points: [
-      'Designed, developed, tested and maintained secure backend modules and REST APIs with NestJS, PostgreSQL and Drizzle ORM.',
-      'Implemented authentication, authorisation and incident management following software engineering best practices.',
-      'Debugged backend issues, tested APIs with Postman, optimised SQL queries and worked in Git within an Agile team.',
+      'Built 15+ secure REST API endpoints in NestJS, PostgreSQL and Drizzle ORM, with JWT authentication and RBAC.',
+      'Optimised PostgreSQL access with type-safe Drizzle queries and documented the APIs in Swagger.',
+      'Tested endpoints with Postman and shipped through Git pull requests and code review in a 2-person backend team.',
     ],
   },
   {
     company: '10Pearls',
     logo: { src: '/logos/10pearls.webp', width: 296, height: 90 },
-    title: 'MERN Stack Intern',
+    title: 'MERN Stack Developer Intern',
     period: 'Apr 2026 to Jun 2026',
     start: '2026',
     location: 'Remote, Pakistan',
     points: [
-      'Developed full-stack web applications and REST APIs on the MERN stack, following clean coding practices.',
-      'Worked with mentors to debug issues, integrate frontend and backend components and deliver production-ready features.',
-      'Used Git for version control within a collaborative development workflow.',
+      'Shipped 8+ features in Noteify, a full-stack MERN notes app, with 83% automated test coverage.',
+      'Built REST APIs and wired them into React components to deliver production-ready features.',
+      'Debugged frontend and backend issues with mentors, working in Git branches.',
     ],
     link: {
       label: 'Internship repository',
@@ -149,11 +169,11 @@ export const experience: Role[] = [
     title: 'Web Development Intern',
     period: 'Jun 2025 to Aug 2025',
     start: '2025',
-    location: 'Pakistan',
+    location: 'Hyderabad, Pakistan',
     points: [
-      'Developed responsive web applications with HTML, CSS, JavaScript, Bootstrap and the Google Books REST API.',
-      'Implemented search, filtering, responsive layouts and UI improvements.',
-      'Debugged frontend issues and collaborated with the team on maintainable solutions.',
+      'Built 6+ responsive pages with HTML, CSS, JavaScript, Bootstrap and the Google Books REST API.',
+      'Added search and filtering, and improved layouts across desktop and mobile.',
+      'Fixed frontend bugs and delivered maintainable UI features with the team.',
     ],
   },
 ]
@@ -161,12 +181,12 @@ export const experience: Role[] = [
 export type SkillGroup = { label: string; items: string[] }
 
 export const skills: SkillGroup[] = [
-  { label: 'Languages', items: ['Java', 'JavaScript', 'TypeScript', 'Python', 'SQL'] },
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL', 'Rust'] },
   { label: 'Backend', items: ['Node.js', 'Express.js', 'NestJS', 'FastAPI', 'REST APIs', 'JWT', 'RBAC', 'Swagger / OpenAPI'] },
   { label: 'Frontend', items: ['React', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Vite'] },
-  { label: 'Data and ML', items: ['Pandas', 'NumPy', 'scikit-learn', 'SciPy', 'Matplotlib', 'ReportLab'] },
+  { label: 'Data and ML', items: ['Pandas', 'NumPy', 'scikit-learn', 'PyTorch', 'SciPy', 'Matplotlib', 'ReportLab'] },
   { label: 'Databases', items: ['PostgreSQL', 'MongoDB', 'Drizzle ORM'] },
-  { label: 'Tools', items: ['Git', 'GitHub', 'Vercel', 'Postman', 'VS Code', 'GitHub Copilot', 'ChatGPT'] },
+  { label: 'Tools', items: ['Git', 'GitHub', 'GitHub Actions', 'Docker', 'Vercel', 'Postman', 'VS Code', 'GitHub Copilot'] },
 ]
 
 export const concepts = [
@@ -184,7 +204,12 @@ export const education = {
   school: 'SZABIST University',
   logo: { src: '/logos/szabist.webp', width: 282, height: 82 },
   degree: 'Bachelor of Science in Software Engineering',
-  period: 'Aug 2022 to Jun 2026',
-  location: 'Pakistan',
+  period: 'Aug 2022 to May 2026',
+  location: 'Hyderabad, Pakistan',
   cgpa: '3.51 / 4.00',
 }
+
+export const certifications = [
+  { name: 'Freelancer Certification', by: 'Pakistan Software Export Board (PSEB)' },
+  { name: 'IT Officer', by: 'IEEE SZABIST Student Branch' },
+]

@@ -767,6 +767,42 @@ a.card:hover,
   to { background-position: 0 0; }
 }
 
+/* Smaller builds: two plain cards under the opened-up projects */
+.builds {
+  padding-top: var(--section-gap-s);
+}
+.builds__grid {
+  display: grid;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 48rem) {
+  .builds__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.build {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+}
+.build__name {
+  font-size: var(--text-title);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.build__summary {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+.build .stack-list {
+  margin-top: auto;
+}
+
 .more-code {
   display: flex;
   justify-content: center;
@@ -1186,6 +1222,16 @@ a.card:hover,
   .edu__when {
     grid-column: 8 / 13;
   }
+  .edu__certs {
+    grid-column: 1 / 13;
+  }
+}
+.edu__certs dd + dd {
+  margin-top: var(--space-xs);
+}
+.edu__by {
+  color: var(--color-muted);
+  font-weight: 400;
 }
 
 /* ───────── Contact and colophon ───────── */

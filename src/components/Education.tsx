@@ -1,4 +1,4 @@
-import { education } from '../data/content'
+import { certifications, education } from '../data/content'
 import { BrandMark } from './BrandMark'
 import { Eyebrow, Words } from './Type'
 
@@ -34,6 +34,15 @@ export function Education() {
               <dt>Location</dt>
               <dd className="edu__fact">{education.location}</dd>
             </div>
+          </dl>
+
+          <dl className="card edu__certs">
+            <dt>Certifications and leadership</dt>
+            {certifications.map((c) => (
+              <dd key={c.name} className="edu__fact">
+                {c.name} <span className="edu__by">· {c.by}</span>
+              </dd>
+            ))}
           </dl>
         </div>
       </div>

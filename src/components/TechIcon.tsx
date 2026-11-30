@@ -27,6 +27,10 @@ import {
   siNumpy,
   siScipy,
   siVercel,
+  siRust,
+  siDocker,
+  siGithubactions,
+  siPytorch,
   type SimpleIcon,
 } from 'simple-icons'
 
@@ -63,6 +67,10 @@ const icons: Record<string, SimpleIcon> = {
   NumPy: siNumpy,
   SciPy: siScipy,
   Vercel: siVercel,
+  Rust: siRust,
+  Docker: siDocker,
+  'GitHub Actions': siGithubactions,
+  PyTorch: siPytorch,
 }
 
 export function hasTechIcon(name: string) {
