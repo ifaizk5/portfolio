@@ -72,15 +72,15 @@
  *   --t1  hero to gallery (0 to 1)    --g   progress through the gallery (0 to 1)
  *   --t2  dial shrinks and tilts back  --t3  layers come apart
  * Every movement below is a transform or opacity computed from them, so nothing cuts and nothing triggers layout.
- * Per-layout geometry: --size dial width; --hx/--hy/--hs hero offset and scale; --ax/--as dismantled offset and scale.
+ * Per-layout geometry: --size dial width; --hx/--hy/--hs hero offset and scale; --ax/--ay/--as dismantled offset and scale.
  */
 
 .inst { position: relative; }
 .inst__anchor { position: absolute; left: 0; width: 1px; height: 1px; }
 .inst__stage {
-  --t1: 0; --g: 0; --t2: 0; --t3: 0; --D: 560px;
-  --size: min(74svh, 44vw); --hx: 22vw; --hy: 2svh; --hs: 1.22; --ax: -6vw; --as: 0.72;
-  --spread: 1.5; --tilt: 58deg; --lift: 0.848; /* sin(--tilt): how much of a layer's depth shows as height */
+  --t1: 0; --g: 0; --t2: 0; --t3: 0;
+  --size: min(74svh, 44vw); --hx: 22vw; --hy: 2svh; --hs: 1.22; --ax: -6vw; --ay: 0px; --as: 0.72;
+  --spread: 1; /* how far apart the 3D parts move; phones spread them further to fit taller labels */
   position: sticky; top: 0; height: 100svh; overflow: hidden; contain: layout paint;
 }
 
@@ -97,16 +97,16 @@
 
 /* The dial travels from the hero's right side to the centre, then shrinks, moves aside and tilts back */
 .inst__dial {
-  position: absolute; left: 50%; top: 50%; z-index: 1; width: var(--size); aspect-ratio: 1; perspective: 4000px;
+  position: absolute; left: 50%; top: 50%; z-index: 1; width: var(--size); aspect-ratio: 1;
   translate: -50% -50%;
   transform:
-    translate(calc(var(--hx) * (1 - var(--t1)) + var(--ax) * var(--t2)), calc(var(--hy) * (1 - var(--t1))))
+    translate(calc(var(--hx) * (1 - var(--t1)) + var(--ax) * var(--t2)), calc(var(--hy) * (1 - var(--t1)) + var(--ay) * var(--t2)))
     scale(calc(var(--hs) + (1 - var(--hs)) * var(--t1) - (1 - var(--as)) * var(--t2)));
   will-change: transform;
 }
-.inst__tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(var(--t2) * var(--tilt))); }
-.inst__layer { position: absolute; inset: 0; transform: translateZ(calc(var(--z) * var(--D) * var(--spread) * var(--t3))); }
-.inst__layer > svg { width: 100%; height: 100%; overflow: visible; }
+.inst__dial > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* Once the 3D model is ready, the flat dial hands over to it in the first part of the tilt. */
+.inst[data-model="true"] .inst__dial { opacity: calc(1 - var(--t2) * 4); }
 
 .dial__line { fill: none; stroke: var(--line); stroke-width: 1; }
 .dial__dots { fill: none; stroke: var(--line-2); stroke-width: 3; stroke-dasharray: 1 4; }
@@ -180,24 +180,24 @@
 }
 .inst__caption h2 { font-size: clamp(2.25rem, 4.2vw, 3.75rem); letter-spacing: -0.01em; }
 .inst__caption p { font-size: clamp(1rem, 1.25vw, 1.25rem); font-weight: 600; line-height: 1.25; color: var(--ink-3); }
+/* The 3D model fills the stage behind the copy; it takes over from the flat dial as the tilt begins. */
+.exploded { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.inst[data-model="true"] .exploded { opacity: min(1, calc(var(--t2) * 4)); }
+.exploded__canvas, .exploded__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.exploded__lines line { stroke-width: 1; opacity: calc(var(--t3) * 1.4 - 0.2); }
 .parts { position: absolute; inset: 0; }
+/* Exploded.tsx sets each label's transform to pin it beside its part. */
 .part {
-  --y: calc(var(--z) * var(--D) * var(--spread) * var(--lift) * var(--as) * var(--t3) * -1);
-  position: absolute; top: 50%; left: calc(50% + var(--ax) + var(--size) * var(--as) * 0.5 + 3vw);
-  display: grid; gap: 2px; padding-left: 14px; border-left: 2px solid var(--hue);
-  translate: 0 -50%; transform: translateY(var(--y));
-  opacity: calc(var(--t3) * 3.2 - var(--i) * 0.38);
+  position: absolute; left: 0; top: 0; display: grid; gap: 2px; padding-left: 14px; border-left: 2px solid var(--hue);
+  max-width: 300px; opacity: calc(var(--t3) * 3.2 - var(--i) * 0.38);
 }
-.part::before { content: ""; position: absolute; right: 100%; top: 50%; width: calc(3vw + var(--size) * var(--as) * 0.12); height: 1px; background: color-mix(in oklab, var(--hue) 60%, transparent); }
 .part__when { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hue); }
 .part__title { font-size: clamp(1rem, 1.35vw, 1.25rem); font-weight: 700; line-height: 1.1; }
 .part__detail { font-size: 13px; color: var(--ink-3); }
 
-.core { width: 46%; fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
-.core__arm { stroke: var(--hue-red); }
 
 @media (max-width: 64rem) {
-  .inst__stage { --size: min(80vw, 44svh); --hx: 0px; --hy: 6svh; --hs: 1; --ax: -22vw; --as: 0.7; --spread: 2.6; }
+  .inst__stage { --size: min(80vw, 44svh); --hx: 0px; --hy: 6svh; --hs: 1; --ax: -24vw; --ay: 9svh; --as: 0.72; --spread: 1.35; }
   .inst__hero { top: calc(var(--header-height) + 12px); left: 0; right: 0; translate: none; max-width: none; justify-items: center; text-align: center; gap: 12px; padding-inline: var(--gutter); }
   .inst__hero h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
   .inst__lead { font-size: 1rem; }
@@ -214,8 +214,7 @@
   .inst__side { grid-column: 1; grid-row: 3; width: 100%; }
   .inst__caption { top: calc(var(--header-height) + 8px); bottom: auto; left: 0; right: 0; max-width: none; text-align: center; justify-items: center; padding-inline: var(--gutter); }
   .inst__caption p { max-width: 34ch; font-size: 0.9375rem; }
-  .part { left: calc(50% + var(--ax) + var(--size) * var(--as) * 0.5 + 18px); right: 12px; padding-left: 10px; }
-  .part::before { width: 18px; }
+  .part { max-width: 140px; padding-left: 10px; }
   .part__detail { display: none; }
   .part__when { font-size: 10px; }
   .part__title { font-size: 0.9375rem; }

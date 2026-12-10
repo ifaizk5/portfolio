@@ -5,18 +5,20 @@ import { profile } from '../data/content'
 import { SPECTRUM, career, gallery } from '../data/gallery'
 import { prefersMotion } from '../lib/motion'
 import { DemoScreen } from './Demos'
+import { Exploded } from './Exploded'
 
 /*
  * One pinned scene that never cuts. A single dial carries the page from the hero, through the five work chapters,
- * to a dismantled view where it comes apart into one layer per career milestone. Scroll position becomes a few
- * smoothed numbers written as CSS variables; every movement is a transform or opacity computed from them in CSS.
+ * to a dismantled 3D view where it comes apart into one part per career milestone. Scroll position becomes a few
+ * smoothed numbers written as CSS variables; every movement is a transform or opacity computed from them, in CSS
+ * or, for the 3D model, in Exploded.tsx.
  *
  * Scroll length, in screens:
  *   0    to 0.3  hero holds
  *   0.3  to 1.2  hero hands over to the gallery (--t1)
  *   1.2  to 6.2  one screen per gallery chapter (--g)
- *   6.2  to 7.2  the dial lights up fully, shrinks and tilts back (--t2)
- *   7.2  to 8.6  the layers separate and each milestone is labelled (--t3)
+ *   6.2  to 7.2  the flat dial hands over to its 3D model, which shrinks aside and tilts back (--t2)
+ *   7.2  to 8.6  the model's parts slide apart and each milestone is labelled (--t3)
  */
 const SCREENS = 9.2
 const HERO_HOLD = 0.3
@@ -57,17 +59,6 @@ const ARC_SPAN = 360 / SPECTRUM.length
 const ARCS = SPECTRUM.map((hue, i) => ({ hue, d: arc(176, i * ARC_SPAN + 1.5, (i + 1) * ARC_SPAN - 1.5) }))
 const OUTER_TICKS = ticks(72, 190, 194, 6, 198)
 const FINE_TICKS = ticks(180, 150, 155, 5, 160)
-
-/** Each layer's offset along the dial's axis when fully apart, as a fraction of the dial's size. Foundation first. */
-const LAYER_Z = [-0.34, -0.2, -0.06, 0.08, 0.22, 0.36]
-
-function Layer({ index, children }: { index: number; children: React.ReactNode }) {
-  return (
-    <div className="inst__layer" style={{ '--z': LAYER_Z[index] } as React.CSSProperties}>
-      {children}
-    </div>
-  )
-}
 
 const VIEWBOX = '-200 -200 400 400'
 
@@ -117,17 +108,6 @@ function Signal({ active }: { active: boolean }) {
   )
 }
 
-/** The core revealed once the dial is taken apart: the F mark, drawn in lines. */
-function Core() {
-  return (
-    <svg viewBox="18 12 62 72" className="core" aria-hidden="true">
-      <rect x="18" y="12" width="22" height="72" rx="5" />
-      <rect x="18" y="12" width="62" height="22" rx="5" />
-      <rect x="46" y="40" width="30" height="22" rx="5" className="core__arm" />
-    </svg>
-  )
-}
-
 // ───────── Scroll driver ─────────
 
 type Phase = 'hero' | 'gallery' | 'dismantle'
@@ -151,8 +131,6 @@ function useScene(section: React.RefObject<HTMLElement | null>, stage: React.Ref
 
     const measure = () => {
       target = Math.max(0, -el.getBoundingClientRect().top) / window.innerHeight
-      const dial = st.querySelector<HTMLElement>('.inst__dial')
-      if (dial) st.style.setProperty('--D', `${dial.offsetWidth}px`)
     }
 
     const write = (s: number) => {
@@ -197,6 +175,9 @@ function useScene(section: React.RefObject<HTMLElement | null>, stage: React.Ref
 export function Instrument() {
   const section = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
+  const dial = useRef<HTMLDivElement>(null)
+  // Whether the 3D model has loaded; until it has, the flat dial stays in view through the dismantled part.
+  const [model, setModel] = useState(false)
   const { chapter, phase } = useScene(section, stage)
   const [copied, setCopied] = useState(false)
   const active = gallery[chapter] ?? gallery[0]!
@@ -239,6 +220,7 @@ export function Instrument() {
       id="top"
       className="inst"
       data-phase={phase}
+      data-model={model}
       style={{ height: `${(SCREENS + 1) * 100}svh` }}
       aria-labelledby="hero-title"
     >
@@ -337,78 +319,48 @@ export function Instrument() {
           </div>
         </div>
 
-        {/* Dismantled view: a caption, and one label per layer */}
+        {/* Dismantled view: the caption, and the 3D model with a label pinned to each part */}
         <div className="inst__apart" aria-hidden={phase !== 'dismantle'}>
           <div className="inst__caption">
             <h2>Taken apart, piece by piece.</h2>
             <p>Every role and project that built the engineer, from the first lecture to the latest merge.</p>
           </div>
-          <ol className="parts">
-            {career.map((m, i) => (
-              <li key={m.title} className="part" data-hue={m.hue} style={{ '--z': LAYER_Z[i], '--i': career.length - 1 - i } as React.CSSProperties}>
-                <span className="part__when">{m.when}</span>
-                <span className="part__title">{m.title}</span>
-                <span className="part__detail">{m.detail}</span>
-              </li>
-            ))}
-          </ol>
         </div>
+        {/* Three.js loads once the visitor scrolls past the hero, well before the model is needed. */}
+        {phase !== 'hero' || model ? (
+          <Exploded stage={stage} dial={dial} running={phase === 'dismantle' || chapter === gallery.length - 1} onReady={() => setModel(true)} />
+        ) : null}
 
-        {/* The dial, built as stacked layers so it can come apart */}
-        <div className="inst__dial" data-lit={lit ?? 'all'}>
-          <div className="inst__tilt">
-            <Layer index={0}>
-              <svg viewBox={VIEWBOX} aria-hidden="true">
-                <circle r="199" className="dial__line" />
-                <g className="dial__outer">
-                  <path d={OUTER_TICKS} className="dial__tick" />
-                </g>
-              </svg>
-            </Layer>
-            <Layer index={1}>
-              <svg viewBox={VIEWBOX} aria-hidden="true">
-                <circle r="184" className="dial__dots" />
-                <circle r="166" className="dial__line" />
-              </svg>
-            </Layer>
-            <Layer index={2}>
-              <svg viewBox={VIEWBOX} aria-hidden="true">
-                {ARCS.map((a) => (
-                  <path key={a.hue} d={a.d} className="dial__arc" data-on={!lit || a.hue === lit} style={{ stroke: `var(--hue-${a.hue})` }} />
-                ))}
-              </svg>
-            </Layer>
-            <Layer index={3}>
-              <svg viewBox={VIEWBOX} aria-hidden="true">
-                <g className="dial__fine">
-                  <path d={FINE_TICKS} className="dial__tick" />
-                </g>
-              </svg>
-            </Layer>
-            <Layer index={4}>
-              <svg viewBox={VIEWBOX} aria-hidden="true">
-                <circle r="144" className="dial__disc" />
-                <path d={arc(134, 205, 268)} className="dial__slab" />
-                {[138, 132, 126, 120].map((r, i) => (
-                  <path key={r} d={arc(r, 28 + i * 3, 82 - i * 2)} className="dial__fine-arc" />
-                ))}
-              </svg>
-            </Layer>
-            <Layer index={5}>
-              <div className="dial__screen">
-                <div className="screen" data-state={phase === 'hero' ? 'active' : 'after'}>
-                  <Signal active={phase === 'hero'} />
-                </div>
-                {gallery.map((c, i) => (
-                  <div key={c.id} className="screen" data-state={phase === 'gallery' && i === chapter ? 'active' : phase === 'hero' || i > chapter ? 'after' : 'before'}>
-                    <DemoScreen demo={c.demo} active={phase === 'gallery' && i === chapter} />
-                  </div>
-                ))}
-                <div className="screen" data-state={phase === 'dismantle' ? 'active' : 'after'}>
-                  <Core />
-                </div>
+        {/* The flat dial: the hero's instrument and the gallery's screen */}
+        <div ref={dial} className="inst__dial" data-lit={lit ?? 'all'}>
+          <svg viewBox={VIEWBOX} aria-hidden="true">
+            <circle r="199" className="dial__line" />
+            <g className="dial__outer">
+              <path d={OUTER_TICKS} className="dial__tick" />
+            </g>
+            <circle r="184" className="dial__dots" />
+            <circle r="166" className="dial__line" />
+            {ARCS.map((a) => (
+              <path key={a.hue} d={a.d} className="dial__arc" data-on={!lit || a.hue === lit} style={{ stroke: `var(--hue-${a.hue})` }} />
+            ))}
+            <g className="dial__fine">
+              <path d={FINE_TICKS} className="dial__tick" />
+            </g>
+            <circle r="144" className="dial__disc" />
+            <path d={arc(134, 205, 268)} className="dial__slab" />
+            {[138, 132, 126, 120].map((r, i) => (
+              <path key={r} d={arc(r, 28 + i * 3, 82 - i * 2)} className="dial__fine-arc" />
+            ))}
+          </svg>
+          <div className="dial__screen">
+            <div className="screen" data-state={phase === 'hero' ? 'active' : 'after'}>
+              <Signal active={phase === 'hero'} />
+            </div>
+            {gallery.map((c, i) => (
+              <div key={c.id} className="screen" data-state={phase === 'gallery' && i === chapter ? 'active' : phase === 'hero' || i > chapter ? 'after' : 'before'}>
+                <DemoScreen demo={c.demo} active={phase === 'gallery' && i === chapter} />
               </div>
-            </Layer>
+            ))}
           </div>
         </div>
       </div>
