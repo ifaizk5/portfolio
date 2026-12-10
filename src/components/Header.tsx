@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { profile } from '../data/content'
 
 const links = [
-  { href: '#gallery', label: 'Work' },
+  { href: '#work', label: 'Work' },
   { href: '#career', label: 'Career' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },

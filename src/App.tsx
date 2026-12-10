@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { Editor } from './components/Editor'
-import { Gallery } from './components/Gallery'
+import { Instrument } from './components/Instrument'
 import { Paper } from './components/Paper'
 import { Start } from './components/Start'
 import { revealOnSight } from './lib/motion'
@@ -23,9 +21,7 @@ export default function App() {
       </a>
       <Header />
       <main id="main" ref={main}>
-        <Hero />
-        <Editor />
-        <Gallery />
+        <Instrument />
         <Paper />
         <Start />
       </main>

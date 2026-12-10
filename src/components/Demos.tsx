@@ -1,25 +1,45 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, createScope, createTimeline, stagger } from 'animejs'
+import { animate, createScope, createTimeline, stagger, type Scope } from 'animejs'
 import { fairVisionResults, openSource, skills } from '../data/content'
 import type { Demo } from '../data/gallery'
 import { prefersMotion } from '../lib/motion'
 
-/** Runs `build` in an anime.js scope on the element, and reverts it on unmount. Skipped under reduced motion. */
-function useScope(build: () => void) {
+type DemoProps = { active: boolean }
+
+// How long a demo keeps running after it stops being active, so it can fade out mid-motion instead of freezing.
+const FADE_OUT_MS = 800
+
+/**
+ * Runs `build` in an anime.js scope while `active`, and reverts it once the demo has faded out.
+ * Skipped under reduced motion, where each demo shows its finished state.
+ */
+function useScope(active: boolean, build: () => void) {
   const root = useRef<HTMLDivElement>(null)
+  const fading = useRef<{ scope: Scope; timer: number } | null>(null)
   useEffect(() => {
-    if (!root.current || !prefersMotion()) return
+    if (!active || !root.current || !prefersMotion()) return
+    // Coming back before the last run finished fading: clear that run now, so it cannot reset this one later.
+    if (fading.current) {
+      window.clearTimeout(fading.current.timer)
+      fading.current.scope.revert()
+    }
     const scope = createScope({ root: root.current }).add(() => build())
-    return () => scope.revert()
-    // Each demo builds once per mount; the gallery remounts it when the chapter changes.
+    return () => {
+      const timer = window.setTimeout(() => {
+        scope.revert()
+        fading.current = null
+      }, FADE_OUT_MS)
+      fading.current = { scope, timer }
+    }
+    // build is a fresh closure each render; the scope only depends on whether the demo is active.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [active])
   return root
 }
 
 /** FairVision: selection rate per subgroup, bars sweeping in. */
-function Bars() {
-  const root = useScope(() => {
+function Bars({ active }: DemoProps) {
+  const root = useScope(active, () => {
     animate('.demo-bars__bar', { scaleX: [0, 1], duration: 1200, ease: 'out(4)', delay: stagger(110) })
     animate('.demo-bars__bar[data-sig="true"]', { opacity: [1, 0.55, 1], duration: 1600, ease: 'inOut(2)', loop: true, delay: stagger(140, { start: 1400 }) })
   })
@@ -42,8 +62,8 @@ const FLOW_X = [CLIENT_X, GUARD_X, 150, DB_X]
 const FLOW_LABELS = ['client', 'guard', 'api', 'db']
 
 /** SafeZone: one request passes every checkpoint; the next is turned back at the guard. */
-function Flow() {
-  const root = useScope(() => {
+function Flow({ active }: DemoProps) {
+  const root = useScope(active, () => {
     createTimeline({ loop: true, defaults: { ease: 'inOut(2)' } })
       .add('.demo-flow__packet', { cx: [CLIENT_X, DB_X], duration: 1800 })
       .add('.demo-flow__node[data-i="3"]', { scale: [1, 1.25, 1], duration: 500 }, '-=150')
@@ -80,8 +100,8 @@ function Flow() {
 const GRID = 7
 
 /** Open source: one dot per merged pull request, pulsing outward from the centre. */
-function Grid() {
-  const root = useScope(() => {
+function Grid({ active }: DemoProps) {
+  const root = useScope(active, () => {
     animate('.demo-grid__dot', {
       scale: [{ to: 1.7, duration: 380, ease: 'out(2)' }, { to: 1, duration: 900, ease: 'inOut(3)' }],
       delay: stagger(70, { grid: [GRID, GRID], from: 'center' }),
@@ -105,13 +125,13 @@ const GLYPHS = '<>/{}[]#*=+_01'
 const SCRAMBLE_LINES = skills.filter((s) => ['Languages', 'Backend', 'Frontend', 'Databases'].includes(s.label)).flatMap((s) => s.items).slice(0, 14)
 
 /** The stack: tool names resolve out of noise, one row at a time, then start over. */
-function Scramble() {
+function Scramble({ active }: DemoProps) {
   const [frame, setFrame] = useState(prefersMotion() ? 0 : Number.MAX_SAFE_INTEGER)
   useEffect(() => {
-    if (!prefersMotion()) return
+    if (!active || !prefersMotion()) return
     const id = window.setInterval(() => setFrame((f) => (f + 1) % 140), 60)
     return () => window.clearInterval(id)
-  }, [])
+  }, [active])
   return (
     <div className="demo-scramble" aria-hidden="true">
       {SCRAMBLE_LINES.map((line, row) => {
@@ -127,8 +147,8 @@ function Scramble() {
 }
 
 /** GlassTab: a small overlay window floating over a full-screen app, hopping between corners. */
-function Layout() {
-  const root = useScope(() => {
+function Layout({ active }: DemoProps) {
+  const root = useScope(active, () => {
     animate('.demo-layout__overlay', {
       keyframes: [
         { left: '52%', top: '12%', width: '38%', height: '30%' },
@@ -155,9 +175,9 @@ function Layout() {
   )
 }
 
-const DEMOS: Record<Demo, () => React.JSX.Element> = { bars: Bars, flow: Flow, grid: Grid, scramble: Scramble, layout: Layout }
+const DEMOS: Record<Demo, (props: DemoProps) => React.JSX.Element> = { bars: Bars, flow: Flow, grid: Grid, scramble: Scramble, layout: Layout }
 
-export function DemoScreen({ demo }: { demo: Demo }) {
+export function DemoScreen({ demo, active }: { demo: Demo; active: boolean }) {
   const Component = DEMOS[demo]
-  return <Component />
+  return <Component active={active} />
 }

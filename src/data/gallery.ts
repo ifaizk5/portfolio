@@ -91,18 +91,14 @@ export const gallery: GalleryChapter[] = [
   },
 ]
 
-// Career clips for the editor timeline, in months from January 2025.
-export type Clip = { label: string; start: number; end: number; tone: 'olive' | 'green' | 'teal' | 'cyan' | 'blue' }
+// The career as separate parts: the layers the instrument comes apart into, foundation first.
+export type Milestone = { when: string; title: string; detail: string; hue: Hue }
 
-export const TIMELINE_START = { year: 2025, month: 0 }
-export const TIMELINE_MONTHS = 24
-
-export const clips: Clip[] = [
-  { label: 'SZABIST · BS Software Engineering, since 2022', start: 0, end: 17, tone: 'green' },
-  { label: 'Grands Digital', start: 5, end: 8, tone: 'teal' },
-  { label: 'FairVision', start: 9, end: 17, tone: 'cyan' },
-  { label: '10Pearls', start: 15, end: 18, tone: 'teal' },
-  { label: 'ZETSOL', start: 17, end: 19, tone: 'blue' },
-  { label: 'SafeZone', start: 17, end: 19, tone: 'cyan' },
-  { label: 'OSS', start: 22, end: 24, tone: 'green' },
+export const career: Milestone[] = [
+  { when: '2022 to 2026', title: 'SZABIST University', detail: 'BS Software Engineering, CGPA 3.51', hue: 'lavender' },
+  { when: 'Jun to Aug 2025', title: 'Grands Digital', detail: 'Web development intern, 6+ responsive pages', hue: 'sky' },
+  { when: 'Oct 2025 to May 2026', title: 'FairVision', detail: 'Final year project: a bias audit for datasets', hue: 'yellow' },
+  { when: 'Apr to Jun 2026', title: '10Pearls', detail: 'MERN intern, 8+ features at 83% test coverage', hue: 'turquoise' },
+  { when: 'Jun to Jul 2026', title: 'ZETSOL Technologies', detail: 'Backend trainee, 15+ secure NestJS endpoints', hue: 'king' },
+  { when: 'Late 2026 to now', title: 'Open source', detail: '44 pull requests merged across 16 projects', hue: 'lime' },
 ]
