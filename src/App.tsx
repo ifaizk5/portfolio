@@ -1,20 +1,19 @@
 import { useEffect, useRef } from 'react'
-import { Nav } from './components/Nav'
+import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { Work } from './components/Work'
-import { OpenSource } from './components/OpenSource'
-import { Experience } from './components/Experience'
-import { Skills } from './components/Skills'
-import { Education } from './components/Education'
-import { Contact, Footer } from './components/Contact'
-import { startPageMotion } from './lib/motion'
+import { Editor } from './components/Editor'
+import { Gallery } from './components/Gallery'
+import { Paper } from './components/Paper'
+import { Start } from './components/Start'
+import { revealOnSight } from './lib/motion'
 
 export default function App() {
   const main = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (!main.current) return
-    return startPageMotion(main.current)
+    document.documentElement.classList.add('reveal-ready')
+    return revealOnSight(main.current)
   }, [])
 
   return (
@@ -22,17 +21,18 @@ export default function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Nav />
+      <Header />
       <main id="main" ref={main}>
         <Hero />
-        <Work />
-        <OpenSource />
-        <Experience />
-        <Skills />
-        <Education />
-        <Contact />
+        <Editor />
+        <Gallery />
+        <Paper />
+        <Start />
       </main>
-      <Footer />
+      <footer className="footer">
+        <p>© {new Date().getFullYear()} Faiz Khan. Built with React, Vite and anime.js.</p>
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </>
   )
 }

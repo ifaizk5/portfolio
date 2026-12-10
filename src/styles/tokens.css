@@ -1,58 +1,51 @@
-/* "Motion lab" language, inspired by how animejs.com is built (studied from its shipped HTML and CSS):
- * a near-black ground, mono type carrying the voice, one saturated hue per chapter drawn from a spectrum,
- * and motion that explains rather than decorates. The composition and every component here are our own. */
+/* Design tokens studied from animejs.com: a warm near-black ground and a paper-light scene, a heavy DIN-style
+ * sans for headings (Barlow here, as DIN is licensed), a narrow mono in caps for labels and controls (Iosevka),
+ * and a nine-colour spectrum that one hue at a time takes over. */
 :root {
   color-scheme: dark;
 
-  --ground: #0c0c0e;
-  --surface: #141417;
-  --surface-2: #1c1c21;
-  --ink: #f1f0ec;
-  --ink-2: rgb(241 240 236 / 0.66);
-  --ink-3: rgb(241 240 236 / 0.38);
-  --line: rgb(241 240 236 / 0.1);
-  --line-2: rgb(241 240 236 / 0.2);
+  --ground: #1d1c1b;
+  --ground-deep: #151514;
+  --ground-raised: #252422;
+  --ground-high: #2e2d2a;
+  --paper: #dfd9d4;
+  --paper-ink: #3a3734;
 
-  /* The spectrum. Each chapter takes one hue; the hero uses all of them. */
+  --ink: #f6f4f1;
+  --ink-2: #d4d1cc;
+  --ink-3: #9c9893;
+  --ink-4: #6b6864;
+  --line: rgb(246 244 241 / 0.1);
+  --line-2: rgb(246 244 241 / 0.18);
+
   --hue-red: #ff4b4b;
   --hue-orange: #ffa828;
   --hue-yellow: #ffe22a;
-  --hue-lime: #b7ff54;
-  --hue-mint: #00ffaa;
+  --hue-lime: #8dff55;
+  --hue-turquoise: #00ffaa;
+  --hue-cyan: #26f2d5;
   --hue-sky: #33b3f1;
-  --hue-indigo: #7c85ff;
+  --hue-king: #4d9cff;
   --hue-lavender: #a369ff;
-  --hue-pink: #ff718b;
+  --hue-peach: #f0b49a;
 
-  /* Set per chapter with [data-hue]; everything accent-coloured reads this one variable. */
-  --hue: var(--hue-lime);
+  --hue: var(--hue-yellow);
 
-  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Iosevka", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: clamp(1.25rem, 0.5vw + 1.1rem, 1.5rem);
-  --text-2xl: clamp(1.75rem, 1.6vw + 1.2rem, 2.5rem);
-  --text-section: clamp(2.25rem, 3.4vw + 1rem, 4.25rem);
-  --text-display: clamp(3rem, 7.2vw + 0.5rem, 7.75rem);
-
-  --gutter: clamp(16px, 4vw, 64px);
-  --container: 1360px;
-  --radius: 14px;
-  --radius-lg: 22px;
+  --gutter: clamp(16px, 2.4vw, 32px);
+  --radius: 8px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --nav-height: 64px;
+  --header-height: 64px;
 }
 
 [data-hue="red"] { --hue: var(--hue-red); }
 [data-hue="orange"] { --hue: var(--hue-orange); }
 [data-hue="yellow"] { --hue: var(--hue-yellow); }
 [data-hue="lime"] { --hue: var(--hue-lime); }
-[data-hue="mint"] { --hue: var(--hue-mint); }
+[data-hue="turquoise"] { --hue: var(--hue-turquoise); }
+[data-hue="cyan"] { --hue: var(--hue-cyan); }
 [data-hue="sky"] { --hue: var(--hue-sky); }
-[data-hue="indigo"] { --hue: var(--hue-indigo); }
+[data-hue="king"] { --hue: var(--hue-king); }
 [data-hue="lavender"] { --hue: var(--hue-lavender); }
-[data-hue="pink"] { --hue: var(--hue-pink); }
