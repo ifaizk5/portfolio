@@ -1,5 +1,6 @@
 // Single source of truth for page copy. Everything here is taken from the resume
 // (Faiz Khan - Software Engineer.pdf) or the public GitHub profile it links to.
+import synced from './openSource.json'
 
 export const profile = {
   name: 'Faiz Khan',
@@ -217,17 +218,11 @@ export const certifications = [
 export type Contribution = { repo: string; number: number; title: string; href: string }
 
 // Upstream pull requests merged into other people's projects (GitHub search, Dec 2026).
+/** Open source numbers, synced every two weeks from the GitHub profile so both always match (scripts/sync-open-source.mjs). */
 export const openSource = {
-  merged: 44,
-  repos: 16,
-  asOf: 'December 2026',
+  merged: synced.merged,
+  repos: synced.projects,
+  asOf: new Date(synced.updated).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
   profile: 'https://github.com/pulls?q=is%3Apr+author%3Aifaizk5+is%3Amerged',
-  picks: [
-    { repo: 'Kitware/vtk-js', number: 3790, title: 'Cut along z in BoundingBox.cutWithPlane', href: 'https://github.com/Kitware/vtk-js/pull/3790' },
-    { repo: 'evilmartians/lefthook', number: 1700, title: 'Report the time a group ran, not the sum of its jobs', href: 'https://github.com/evilmartians/lefthook/pull/1700' },
-    { repo: 'u-root/u-root', number: 3855, title: 'netstat: list no UDP-Lite sockets when the kernel has none', href: 'https://github.com/u-root/u-root/pull/3855' },
-    { repo: 'Cloudinvoke/libunftp', number: 636, title: 'Match allowed IP ranges for IPv4-mapped client addresses', href: 'https://github.com/Cloudinvoke/libunftp/pull/636' },
-    { repo: 'tslearn-team/tslearn', number: 849, title: 'Warn that from_pickle can run code from the file', href: 'https://github.com/tslearn-team/tslearn/pull/849' },
-    { repo: 'version-fox/vfox', number: 910, title: 'Find plugins added with capital letters', href: 'https://github.com/version-fox/vfox/pull/910' },
-  ] satisfies Contribution[],
+  latest: synced.latest satisfies Contribution[],
 }

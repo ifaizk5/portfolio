@@ -1,0 +1,43 @@
+# Every two weeks, copies the open source numbers and latest merges from the GitHub profile README's repository
+# (ifaizk5/ifaizk5, assets/oss.json) into src/data/openSource.json and commits the change, which Vercel deploys.
+# The profile refreshes at 03:17 UTC on the same Mondays, so this runs an hour later and both show the same numbers.
+# If a run fails, nothing is committed and the site keeps its last numbers.
+name: sync open source numbers
+
+on:
+  schedule:
+    - cron: '17 4 * * 1' # Mondays, 04:17 UTC; the first step lets every other one through
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      # Cron has no "every two weeks", so scheduled runs go ahead only in even weeks counted from the Unix epoch,
+      # the same rule the profile workflow uses. Manual runs always go ahead.
+      - name: Check this is a sync week
+        id: due
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ $(( $(date +%s) / 604800 % 2 )) -eq 0 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Odd week: skipping until next Monday."
+          fi
+      - if: steps.due.outputs.run == 'true'
+        uses: actions/checkout@v4
+      - if: steps.due.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.due.outputs.run == 'true'
+        run: node scripts/sync-open-source.mjs
+      - name: Commit the new numbers
+        if: steps.due.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/openSource.json
+          git diff --cached --quiet || (git commit -m "Sync open source numbers from the GitHub profile" && git push)

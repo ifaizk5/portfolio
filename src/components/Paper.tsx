@@ -121,7 +121,7 @@ export function Paper() {
             <span className="panel__value">{openSource.merged} total</span>
           </div>
           <ul className="merges">
-            {openSource.picks.map((p) => (
+            {openSource.latest.map((p) => (
               <li key={p.href}>
                 <a href={p.href} target="_blank" rel="noopener">
                   <span>
