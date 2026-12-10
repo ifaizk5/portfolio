@@ -11,10 +11,14 @@
   --paper: #dfd9d4;
   --paper-ink: #3a3734;
 
+  /* Text greys, each at least WCAG AA (4.5:1) on every dark surface, including the #2a2826 panels.
+   * --ink-faint is for marks only (ticks, arrows, sketches), never for words. */
   --ink: #f6f4f1;
-  --ink-2: #d4d1cc;
-  --ink-3: #9c9893;
-  --ink-4: #6b6864;
+  --ink-2: #d4d1cc;  /* 9.6:1 or more: body copy */
+  --ink-3: #b0aca6;  /* 6.4:1 or more: secondary copy */
+  --ink-4: #97938d;  /* 4.8:1 or more: labels and captions */
+  --ink-faint: #6b6864;
+  --paper-ink-2: #4a4642; /* 6.7:1 on paper */
   --line: rgb(246 244 241 / 0.1);
   --line-2: rgb(246 244 241 / 0.18);
 
@@ -34,10 +38,22 @@
   --font-sans: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "Iosevka", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-  --gutter: clamp(16px, 2.4vw, 32px);
+  /* Type scale, largest to smallest. Every size on the site comes from here, so each level reads as one step. */
+  --fs-display: clamp(2.5rem, 5.75vw, 5.625rem); /* the hero line */
+  --fs-feature: clamp(2.125rem, 4.5vw, 4rem);    /* a work chapter's title */
+  --fs-section: clamp(1.875rem, 3.8vw, 3.375rem); /* a section's title */
+  --fs-lead: clamp(1rem, 1.25vw, 1.25rem);        /* the sentence under a title */
+  --fs-h3: 1.125rem;                              /* a panel's title */
+  --fs-h4: 1rem;                                  /* an entry inside a panel */
+  --fs-body: 0.9375rem;
+  --fs-small: 0.8125rem;
+  --fs-button: 0.75rem;                           /* mono caps */
+  --fs-label: 0.6875rem;                          /* mono caps, the smallest text on the site */
+
+  --gutter: clamp(14px, 2.2vw, 28px);
   --radius: 8px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --header-height: 64px;
+  --header-height: 58px;
 }
 
 [data-hue="red"] { --hue: var(--hue-red); }

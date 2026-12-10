@@ -32,6 +32,8 @@ const SEAT = [0, 0.05, 0.075, 0.1, 0.13, 0.175]
 const GAP = 0.42
 // Radius where each part's label line meets it.
 const RIM = [1, 0.92, 0.9, 0.8, 0.72, 0.6]
+// Below this distance between neighbouring labels, in pixels, each label drops its detail line to stay clear.
+const ROOMY_LABELS = 74
 
 const read = (el: HTMLElement, name: string) => Number.parseFloat(el.style.getPropertyValue(name)) || 0
 
@@ -198,10 +200,16 @@ export function Exploded({ stage, dial, running, onReady }: Props) {
         renderer.render(scene, camera)
 
         // Pin each label to the screen-right point of its part's rim (the tilt keeps model +x pointing right).
-        const items = labels.current?.children
+        const list = labels.current
         const segments = lines.current?.children
-        if (!items || !segments) return
+        if (!list || !segments) return
+        const items = list.children
         const column = box.right - host.left + (width < 1024 ? 14 : 48)
+        // Vertical distance between neighbouring parts once fully apart: gap × pixels per unit × the tilt's lift.
+        const spacing = GAP * spread * (diameter / 2) * Math.sin(TILT)
+        list.dataset.tight = String(spacing < ROOMY_LABELS)
+        // Each label may use the width left between its column and the screen edge.
+        list.style.setProperty('--label-room', `${Math.max(0, width - column - 12)}px`)
         parts.forEach((p, i) => {
           anchor.set(RIM[i]!, p.position.y, 0)
           tilt.localToWorld(anchor).project(camera)
