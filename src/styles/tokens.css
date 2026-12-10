@@ -1,37 +1,58 @@
-/* Dark "framework site" language, reverse engineered from nestjs.com with REA:
- * near-black ground, one red accent, Manrope for display, Geist Mono for every supporting line,
- * rounded shells lit by radial gradients, grainy cards with a masked grid and a 1px glow edge. */
+/* "Motion lab" language, inspired by how animejs.com is built (studied from its shipped HTML and CSS):
+ * a near-black ground, mono type carrying the voice, one saturated hue per chapter drawn from a spectrum,
+ * and motion that explains rather than decorates. The composition and every component here are our own. */
 :root {
   color-scheme: dark;
-  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.5rem; --text-2xl: 1.875rem; --text-3xl: 2.25rem;
-  --text-display-s: clamp(2rem, 3vw + 0.75rem, 3.25rem); --text-display: clamp(2.75rem, 6vw + 0.5rem, 6.5rem);
-  --text-section: clamp(2rem, 2.6vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.6vw + 1rem, 1.5rem); --text-lead: clamp(0.9375rem, 0.2vw + 0.875rem, 1.0625rem);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --dur-micro: 150ms; --dur-short: 300ms; --dur-long: 700ms;
-  --container: 1440px; --gutter: 72px; --gap-columns: 32px; --section-gap-s: 96px; --section-gap: 160px;
-  --z-base: 1; --z-raised: 10; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500;
 
-  --color-bg: #050303;
-  --color-surface: #0e0e0e;
-  --color-surface-2: #1a1a1a;
-  --color-surface-3: #202020;
-  --color-text: #ffffff;
-  --color-muted: rgb(255 255 255 / 0.6);
-  --color-faint: rgb(255 255 255 / 0.32);
-  --color-line: rgb(255 255 255 / 0.1);
-  --color-line-2: rgb(255 255 255 / 0.18);
-  --color-accent: #ea2845;
-  --color-accent-deep: #780f20;
-  --color-focus: #ea2845;
+  --ground: #0c0c0e;
+  --surface: #141417;
+  --surface-2: #1c1c21;
+  --ink: #f1f0ec;
+  --ink-2: rgb(241 240 236 / 0.66);
+  --ink-3: rgb(241 240 236 / 0.38);
+  --line: rgb(241 240 236 / 0.1);
+  --line-2: rgb(241 240 236 / 0.2);
 
-  --font-display: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-display);
+  /* The spectrum. Each chapter takes one hue; the hero uses all of them. */
+  --hue-red: #ff4b4b;
+  --hue-orange: #ffa828;
+  --hue-yellow: #ffe22a;
+  --hue-lime: #b7ff54;
+  --hue-mint: #00ffaa;
+  --hue-sky: #33b3f1;
+  --hue-indigo: #7c85ff;
+  --hue-lavender: #a369ff;
+  --hue-pink: #ff718b;
+
+  /* Set per chapter with [data-hue]; everything accent-coloured reads this one variable. */
+  --hue: var(--hue-lime);
+
   --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-body: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-shell: 40px; --radius-card: 24px; --radius-btn: 16px; --radius-pill: 999px;
-  --tracking-display: -0.035em; --display-weight: 500;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 0.5vw + 1.1rem, 1.5rem);
+  --text-2xl: clamp(1.75rem, 1.6vw + 1.2rem, 2.5rem);
+  --text-section: clamp(2.25rem, 3.4vw + 1rem, 4.25rem);
+  --text-display: clamp(3rem, 7.2vw + 0.5rem, 7.75rem);
 
-  /* Film grain, drawn in SVG so no image is fetched */
-  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --gutter: clamp(16px, 4vw, 64px);
+  --container: 1360px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-height: 64px;
 }
+
+[data-hue="red"] { --hue: var(--hue-red); }
+[data-hue="orange"] { --hue: var(--hue-orange); }
+[data-hue="yellow"] { --hue: var(--hue-yellow); }
+[data-hue="lime"] { --hue: var(--hue-lime); }
+[data-hue="mint"] { --hue: var(--hue-mint); }
+[data-hue="sky"] { --hue: var(--hue-sky); }
+[data-hue="indigo"] { --hue: var(--hue-indigo); }
+[data-hue="lavender"] { --hue: var(--hue-lavender); }
+[data-hue="pink"] { --hue: var(--hue-pink); }

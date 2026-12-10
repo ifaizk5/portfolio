@@ -1,59 +1,41 @@
 import { experience } from '../data/content'
 import { BrandMark } from './BrandMark'
-import { Eyebrow, Words } from './Type'
+import { Chapter } from './Chapter'
 
-// The stages read in the order they happened: each role a layer further from the screen.
-const stageNames: Record<string, string> = {
-  'Grands Digital': 'Front end',
-  '10Pearls': 'Full stack',
-  'ZETSOL Technologies': 'Backend',
-}
-
+/** Roles on a timeline whose spine draws in as the reader scrolls through it. */
 export function Experience() {
-  const stages = [...experience].reverse()
-
   return (
-    <section id="experience" aria-labelledby="exp-title" className="section">
-      <div className="container">
-        <div className="head head--split">
-          <div>
-            <Eyebrow>EXPERIENCE</Eyebrow>
-            <Words id="exp-title" text="Three roles, one direction: down" />
-          </div>
-          <p className="lead" data-reveal>I started where users click and kept digging until I reached the database.</p>
-        </div>
-
-        <ol className="stages">
-          {stages.map((role) => (
-            <li key={role.company} className="stage" data-reveal>
-              <div>
-                <h3 className="stage__name">{stageNames[role.company] ?? role.title}</h3>
-                <div className="stage__role">
-                  <p className="stage__title">{role.title}</p>
-                  <p className="visually-hidden">{role.company}</p>
-                  <p className="muted">
-                    <time>{role.period}</time>, {role.location}
-                  </p>
-                </div>
-                <BrandMark name={role.company} logo={role.logo} height={32} className="stage__logo" />
+    <Chapter id="experience" title="Where I've worked." lead="Three internships and traineeships, backend first, all shipping through code review.">
+      <div className="timeline" data-draw-host>
+        <svg className="timeline__spine" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true">
+          <path data-draw d="M1 0 V100" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <ol className="timeline__list">
+          {experience.map((role) => (
+            <li key={role.company} className="role" data-reveal-group>
+              <span className="role__node" aria-hidden="true" />
+              <div className="role__head" data-reveal>
+                <p className="role__period">{role.period}</p>
+                <h3>{role.title}</h3>
+                <p className="role__company">
+                  <BrandMark name={role.company} logo={role.logo} height={22} className="role__logo" />
+                  <span>{role.company} · {role.location}</span>
+                </p>
               </div>
-
-              <div>
-                <ul className="points">
-                  {role.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-                {role.link && (
-                  <a href={role.link.href} target="_blank" rel="noopener" className="link">
-                    {role.link.label}
-                  </a>
-                )}
-              </div>
+              <ul className="role__points" data-reveal>
+                {role.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              {role.link && (
+                <a href={role.link.href} target="_blank" rel="noopener" className="role__link" data-reveal>
+                  {role.link.label} ↗
+                </a>
+              )}
             </li>
           ))}
         </ol>
       </div>
-    </section>
+    </Chapter>
   )
 }

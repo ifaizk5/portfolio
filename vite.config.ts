@@ -37,7 +37,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules/gsap') || id.includes('@gsap')) return 'gsap'
+          if (id.includes('node_modules/animejs')) return 'anime'
           if (id.includes('node_modules/react')) return 'react'
         },
       },

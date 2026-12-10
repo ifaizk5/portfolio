@@ -1,47 +1,48 @@
+import { useRef, useState } from 'react'
+import { animate, stagger } from 'animejs'
 import { concepts, skills } from '../data/content'
-import { TechIcon, hasTechIcon } from './TechIcon'
-import { Eyebrow, Words } from './Type'
+import { prefersMotion } from '../lib/motion'
+import { Chapter } from './Chapter'
+import { TechIcon } from './TechIcon'
 
+const ALL = 'everything'
+
+/** The toolbox: pick a group and its tools light up, rippling out from the first one. */
 export function Skills() {
-  return (
-    <section id="skills" aria-labelledby="skills-title" className="section--s">
-      <div className="container">
-        <div className="head head--split">
-          <div>
-            <Eyebrow>TOOLKIT</Eyebrow>
-            <Words id="skills-title" text="What I reach for" />
-          </div>
-          <p className="lead" data-reveal>Every tool here was used on real work, in a role or a project.</p>
-        </div>
+  const [group, setGroup] = useState(ALL)
+  const board = useRef<HTMLUListElement>(null)
 
-        <dl className="toolkit" data-reveal>
-          {skills.map((group) => (
-            <div key={group.label} className="card">
-              <dt>{group.label}</dt>
-              <dd>
-                <ul className="stack-list">
-                  {group.items.map((item) => (
-                    <li key={item}>
-                      {hasTechIcon(item) && <TechIcon name={item} size={20} />}
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+  const select = (label: string) => {
+    setGroup(label)
+    if (!board.current || !prefersMotion()) return
+    const lit = board.current.querySelectorAll(label === ALL ? '.tool' : `.tool[data-group="${CSS.escape(label)}"]`)
+    animate(lit, { scale: [0.85, 1], duration: 600, ease: 'out(3)', delay: stagger(30) })
+  }
+
+  return (
+    <Chapter id="skills" title="The toolbox." lead="What I reach for, grouped the way I use it. Pick a group to light it up.">
+      <div className="toolbox" data-reveal-group>
+        <div className="toolbox__filters" role="group" aria-label="Filter tools by group" data-reveal>
+          {[ALL, ...skills.map((s) => s.label)].map((label) => (
+            <button key={label} type="button" className="filter" aria-pressed={group === label} onClick={() => select(label)}>
+              {label.toLowerCase()}
+            </button>
           ))}
-          <div className="card toolkit__wide">
-            <dt>Core concepts</dt>
-            <dd>
-              <ul className="stack-list">
-                {concepts.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        </dl>
+        </div>
+        <ul ref={board} className="toolbox__board" data-reveal>
+          {skills.flatMap((s) =>
+            s.items.map((item) => (
+              <li key={`${s.label}-${item}`} className="tool" data-group={s.label} data-dim={group !== ALL && group !== s.label}>
+                <TechIcon name={item} size={16} />
+                {item}
+              </li>
+            )),
+          )}
+        </ul>
+        <p className="toolbox__concepts" data-reveal>
+          Also fluent in: {concepts.join(' · ')}.
+        </p>
       </div>
-    </section>
+    </Chapter>
   )
 }

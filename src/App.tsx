@@ -1,49 +1,38 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
-import { Intro } from './components/Intro'
 import { Work } from './components/Work'
+import { OpenSource } from './components/OpenSource'
 import { Experience } from './components/Experience'
 import { Skills } from './components/Skills'
 import { Education } from './components/Education'
-import { Colophon, Contact } from './components/Contact'
+import { Contact, Footer } from './components/Contact'
+import { startPageMotion } from './lib/motion'
 
 export default function App() {
-  useReveal()
+  const main = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!main.current) return
+    return startPageMotion(main.current)
+  }, [])
+
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <Nav />
-      <main id="main">
+      <main id="main" ref={main}>
         <Hero />
-        <Intro />
         <Work />
+        <OpenSource />
         <Experience />
         <Skills />
         <Education />
         <Contact />
       </main>
-      <Colophon />
+      <Footer />
     </>
   )
-}
-
-/** The one reveal: each [data-reveal] block gets .is-in once, as it enters the viewport. */
-function useReveal() {
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in')
-            io.unobserve(e.target)
-          }
-        }),
-      { rootMargin: '0px 0px -10% 0px' },
-    )
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
 }

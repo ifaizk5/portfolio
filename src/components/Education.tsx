@@ -1,51 +1,37 @@
-import { certifications, education } from '../data/content'
+import { certifications, education, profile } from '../data/content'
 import { BrandMark } from './BrandMark'
-import { Eyebrow, Words } from './Type'
+import { Chapter } from './Chapter'
 
 export function Education() {
   return (
-    <section id="education" aria-labelledby="edu-title" className="section">
-      <div className="container">
-        <div className="head head--split">
-          <div>
-            <Eyebrow>EDUCATION</Eyebrow>
-            <Words id="edu-title" text="Four years of the fundamentals" />
-          </div>
-          <p className="lead" data-reveal>Object-oriented design, data structures, databases. The parts that never go out of date.</p>
-        </div>
-
-        <div className="edu" data-reveal>
-          <article className="card edu__degree">
-            <BrandMark name={education.school} logo={education.logo} height={48} />
-            <h3>{education.degree}</h3>
-          </article>
-
-          <dl className="card edu__gpa">
-            <dt>CGPA</dt>
-            <dd className="edu__figure num">{education.cgpa}</dd>
-          </dl>
-
-          <dl className="card edu__when">
-            <div>
-              <dt>Studied</dt>
-              <dd className="edu__fact">{education.period}</dd>
-            </div>
-            <div style={{ marginTop: 'var(--space-lg)' }}>
-              <dt>Location</dt>
-              <dd className="edu__fact">{education.location}</dd>
-            </div>
-          </dl>
-
-          <dl className="card edu__certs">
-            <dt>Certifications and leadership</dt>
-            {certifications.map((c) => (
-              <dd key={c.name} className="edu__fact">
-                {c.name} <span className="edu__by">· {c.by}</span>
-              </dd>
-            ))}
-          </dl>
-        </div>
+    <Chapter id="education" title="School and the paperwork.">
+      <div className="study" data-reveal-group>
+        <article className="study__degree" data-reveal>
+          <BrandMark name={education.school} logo={education.logo} height={30} className="study__logo" />
+          <h3>{education.degree}</h3>
+          <p>
+            {education.school} · {education.location} · {education.period}
+          </p>
+          <p className="study__cgpa">
+            CGPA <span className="num">{education.cgpa}</span>
+          </p>
+        </article>
+        <ul className="study__certs" data-reveal>
+          {certifications.map((c) => (
+            <li key={c.name}>
+              <h3>{c.name}</h3>
+              <p>{c.by}</p>
+            </li>
+          ))}
+          <li>
+            <h3>Thesis</h3>
+            <p>FairVision: bias detection and audit intelligence, SZABIST 2026.</p>
+          </li>
+        </ul>
+        <a href={profile.resume} target="_blank" rel="noopener" className="button study__resume" data-reveal>
+          download the full résumé (PDF)
+        </a>
       </div>
-    </section>
+    </Chapter>
   )
 }
